@@ -1,0 +1,77 @@
+@startuml
+title Domain Model - Restaurant Reservation System
+
+package "Reservation Module (Core)" {
+
+  class Reservation {
+    +id : int
+    +customerId : int
+    +tableId : int
+    +reservationTime : LocalDateTime
+    +partySize : int
+    +status : ReservationStatus
+  }
+
+  class PreOrderItem {
+    +itemId : int
+    +quantity : int
+  }
+
+  Reservation "1" *-- "0..*" PreOrderItem
+
+  note right of Reservation
+    Invariants:
+    - Reservation time must be in the future
+    - Party size must be >= 1
+  end note
+}
+
+package "Customer Module" {
+
+  class Customer {
+    +id : int
+    +name : String
+    +phone : String
+  }
+
+  note right of Customer
+    Invariant:
+    - Phone cannot be empty
+  end note
+}
+
+package "Menu Module" {
+
+  class MenuItem {
+    +id : int
+    +name : String
+    +price : double
+    +availability : MenuAvailability
+  }
+
+  note right of MenuItem
+    Invariant:
+    - Price must be > 0
+  end note
+}
+
+package "Table Module" {
+
+  class Table {
+    +id : int
+    +capacity : int
+    +status : TableStatus
+  }
+
+  note right of Table
+    Invariant:
+    - Capacity must be >= 1
+  end note
+}
+
+' Cross-context references
+Reservation --> Customer : uses customerId
+Reservation --> Table : uses tableId
+Reservation --> MenuItem : validates itemId
+
+@enduml

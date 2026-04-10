@@ -1,0 +1,21 @@
+@startuml
+title Strategic DDD - Restaurant Reservation System
+
+package "Reservation (Core)" {
+}
+
+package "Customer" {
+}
+
+package "Menu" {
+}
+
+package "Table" {
+}
+
+Reservation --> Customer : validates customerId
+Reservation --> Table : checks table availability
+Reservation --> Menu : validates menu items
+
+@enduml
+

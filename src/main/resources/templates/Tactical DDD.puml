@@ -1,0 +1,47 @@
+@startuml
+title Tactical DDD - Aggregates and Entities
+
+package "Reservation Module" {
+  class Reservation {
+    +id : int
+    +customerId : int
+    +tableId : int
+    +reservationTime : LocalDateTime
+    +partySize : int
+    +status : ReservationStatus
+  }
+
+  class PreOrderItem {
+    +itemId : int
+    +quantity : int
+  }
+
+  Reservation *-- PreOrderItem
+}
+
+package "Customer Module" {
+  class Customer {
+    +id : int
+    +name : String
+    +phone : String
+  }
+}
+
+package "Menu Module" {
+  class MenuItem {
+    +id : int
+    +name : String
+    +price : double
+    +availability : MenuAvailability
+  }
+}
+
+package "Table Module" {
+  class Table {
+    +id : int
+    +capacity : int
+    +status : TableStatus
+  }
+}
+
+@enduml
